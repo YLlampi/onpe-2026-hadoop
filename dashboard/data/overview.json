@@ -1,0 +1,12 @@
+{
+  "total_actas": 92766,
+  "total_electores_habiles": 27325432,
+  "total_votos_emitidos": 19731122,
+  "total_votos_validos": 16409587,
+  "total_asistentes": 19731122,
+  "participacion_promedio_simple": 72.77842463834611,
+  "participacion_ponderada": 72.2079050753891,
+  "detalle_rows_procesadas": 3795657,
+  "agrupaciones_contabilizadas": 41,
+  "ubigeos_con_votos_contabilizados": 2088
+}

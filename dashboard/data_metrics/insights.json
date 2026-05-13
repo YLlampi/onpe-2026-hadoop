@@ -1,0 +1,144 @@
+{
+  "menor_contabilizacion": [
+    {
+      "region": "EXTERIOR_OCEANIA",
+      "pct_actas_contabilizadas": 85.71428571428571
+    },
+    {
+      "region": "LORETO",
+      "pct_actas_contabilizadas": 90.69336299592139
+    },
+    {
+      "region": "EXTERIOR_AMERICA",
+      "pct_actas_contabilizadas": 93.43949044585987
+    },
+    {
+      "region": "UCAYALI",
+      "pct_actas_contabilizadas": 95.78005115089513
+    },
+    {
+      "region": "HUANCAVELICA",
+      "pct_actas_contabilizadas": 96.229379418696
+    }
+  ],
+  "mayor_participacion": [
+    {
+      "region": "TACNA",
+      "participacion_pct": 82.20279893594171
+    },
+    {
+      "region": "AREQUIPA",
+      "participacion_pct": 80.81906198406065
+    },
+    {
+      "region": "ICA",
+      "participacion_pct": 79.55033424510188
+    },
+    {
+      "region": "PUNO",
+      "participacion_pct": 79.27293409680858
+    },
+    {
+      "region": "MOQUEGUA",
+      "participacion_pct": 79.11108681390772
+    }
+  ],
+  "menor_participacion": [
+    {
+      "region": "EXTERIOR_AFRICA",
+      "participacion_pct": 17.884130982367758
+    },
+    {
+      "region": "EXTERIOR_ASIA",
+      "participacion_pct": 22.5629633206964
+    },
+    {
+      "region": "EXTERIOR_OCEANIA",
+      "participacion_pct": 27.342763324071733
+    },
+    {
+      "region": "EXTERIOR_AMERICA",
+      "participacion_pct": 27.87011166732876
+    },
+    {
+      "region": "EXTERIOR_EUROPA",
+      "participacion_pct": 40.32965779844716
+    }
+  ],
+  "mayor_voto_especial": [
+    {
+      "region": "EXTERIOR_AMERICA",
+      "pct_especiales_emitidos": 27.801639429656532
+    },
+    {
+      "region": "SAN MARTIN",
+      "pct_especiales_emitidos": 26.86185947572886
+    },
+    {
+      "region": "UCAYALI",
+      "pct_especiales_emitidos": 25.067661447972224
+    },
+    {
+      "region": "LORETO",
+      "pct_especiales_emitidos": 24.541569974468416
+    },
+    {
+      "region": "AMAZONAS",
+      "pct_especiales_emitidos": 23.8918580553988
+    }
+  ],
+  "mas_competitivas": [
+    {
+      "region": "PASCO",
+      "ganador": "FUERZA POPULAR",
+      "segundo": "JUNTOS POR EL PERÚ",
+      "margen_pp": 0.1464192645918127
+    },
+    {
+      "region": "SAN MARTIN",
+      "ganador": "JUNTOS POR EL PERÚ",
+      "segundo": "FUERZA POPULAR",
+      "margen_pp": 0.4942524823883286
+    },
+    {
+      "region": "MOQUEGUA",
+      "ganador": "JUNTOS POR EL PERÚ",
+      "segundo": "PARTIDO CÍVICO OBRAS",
+      "margen_pp": 0.6832364015626934
+    },
+    {
+      "region": "EXTERIOR_ASIA",
+      "ganador": "RENOVACIÓN POPULAR",
+      "segundo": "FUERZA POPULAR",
+      "margen_pp": 1.454449292608753
+    },
+    {
+      "region": "LIMA",
+      "ganador": "RENOVACIÓN POPULAR",
+      "segundo": "FUERZA POPULAR",
+      "margen_pp": 1.9925525723080924
+    }
+  ],
+  "mas_fragmentadas": [
+    {
+      "region": "MOQUEGUA",
+      "numero_efectivo_partidos": 12.937068969354387
+    },
+    {
+      "region": "TACNA",
+      "numero_efectivo_partidos": 11.832574526636533
+    },
+    {
+      "region": "JUNIN",
+      "numero_efectivo_partidos": 10.973856155084736
+    },
+    {
+      "region": "LA LIBERTAD",
+      "numero_efectivo_partidos": 10.759564947689753
+    },
+    {
+      "region": "AREQUIPA",
+      "numero_efectivo_partidos": 10.475423364618187
+    }
+  ]
+}

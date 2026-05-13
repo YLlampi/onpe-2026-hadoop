@@ -1,0 +1,36 @@
+# Entornos y cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+.env
+
+# Archivos del sistema/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Datos crudos y datos completos pesados
+raw_json/
+data/full_id10/
+
+# Informe, capturas y entregables no incluidos en el repositorio de codigo
+BIG_DATA_Informe/
+BIG_DATA_Informe-*.zip
+TrabajoParcial1.pdf
+
+# Resultados descargados directamente desde S3
+# El dashboard usa versiones consolidadas livianas en dashboard/data_mr.
+dashboard/aws_results/
+
+# Logs y salidas temporales
+*.log
+logs/
+tmp/
+temp/
+
+# Artefactos de Streamlit
+.streamlit/secrets.toml
