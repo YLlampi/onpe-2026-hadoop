@@ -20,6 +20,7 @@ data/full_id10/
 # Informe, capturas y entregables no incluidos en el repositorio de codigo
 BIG_DATA_Informe/
 BIG_DATA_Informe-*.zip
+BIG_DATA_Informe_*
 TrabajoParcial1.pdf
 
 # Resultados descargados directamente desde S3

@@ -52,6 +52,19 @@ def load_optional_csv(path: Path, fallback_path: Path | None = None) -> pd.DataF
 
 
 @st.cache_data(show_spinner=False)
+def load_ad_code_lookup() -> dict[str, str]:
+    path = LOCAL_DATA_DIR / "votos_ubigeo_contabilizadas.csv"
+    if not path.exists():
+        return {}
+
+    reference = load_csv(path)
+    reference["adCodigo"] = reference["adCodigo"].replace("", pd.NA)
+    reference = reference.dropna(subset=["agrupacion", "adCodigo"])
+    reference = reference.drop_duplicates(subset=["agrupacion"])
+    return dict(zip(reference["agrupacion"], reference["adCodigo"]))
+
+
+@st.cache_data(show_spinner=False)
 def load_analysis_metrics(metrics_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     if not (metrics_dir / "metricas_region.csv").exists():
         return pd.DataFrame(), pd.DataFrame(), pd.DataFrame()
@@ -114,6 +127,21 @@ def format_percent_column(frame: pd.DataFrame, column: str) -> pd.DataFrame:
     return copy
 
 
+def complete_ad_codes(frame: pd.DataFrame) -> pd.DataFrame:
+    if frame.empty or "adCodigo" not in frame.columns or "agrupacion" not in frame.columns:
+        return frame
+
+    lookup = load_ad_code_lookup()
+    if not lookup:
+        return frame
+
+    frame = frame.copy()
+    missing_code = frame["adCodigo"].isna() | frame["adCodigo"].astype(str).str.strip().eq("")
+    frame.loc[missing_code, "adCodigo"] = frame.loc[missing_code, "agrupacion"].map(lookup)
+    frame["adCodigo"] = frame["adCodigo"].fillna("SIN_CODIGO")
+    return frame
+
+
 def region_from_ubigeo(id_ubigeo: object) -> str:
     prefix = str(id_ubigeo or "").strip().zfill(6)[:2]
     region_by_code = {
@@ -161,6 +189,9 @@ def normalize_columns(data_dir: Path) -> tuple[dict, pd.DataFrame, pd.DataFrame,
     votos_nacional = load_csv(data_dir / "votos_nacional_contabilizadas.csv")
     votos_ubigeo = load_csv(data_dir / "votos_ubigeo_contabilizadas.csv")
     votos_region = load_optional_csv(data_dir / "votos_region_contabilizadas.csv")
+
+    votos_nacional = complete_ad_codes(votos_nacional)
+    votos_ubigeo = complete_ad_codes(votos_ubigeo)
 
     for frame in (votos_nacional, votos_ubigeo):
         frame["agrupacion"] = frame["agrupacion"].fillna("SIN_AGRUPACION")
@@ -219,7 +250,15 @@ if not include_special:
     ]
     filtered_ubigeo = filtered_ubigeo[~filtered_ubigeo["agrupacion"].isin(SPECIAL_OPTIONS)]
 
-metric_cols = st.columns(5)
+contabilizadas = actas_estado.loc[
+    actas_estado["descripcionEstadoActa"].eq("Contabilizada"), "actas"
+].sum()
+total_actas_estado = actas_estado["actas"].sum()
+pct_contabilizadas = (
+    contabilizadas / total_actas_estado * 100 if total_actas_estado else 0
+)
+
+metric_cols = st.columns(6)
 metric_cols[0].metric("Actas", fmt_int(overview["total_actas"]))
 metric_cols[1].metric(
     "Votos contabilizados",
@@ -228,15 +267,12 @@ metric_cols[1].metric(
 metric_cols[2].metric("Votos validos", fmt_int(overview.get("total_votos_validos", "")))
 metric_cols[3].metric("Electores habiles", fmt_int(overview.get("total_electores_habiles", "")))
 metric_cols[4].metric("Participacion", fmt_pct(overview.get("participacion_ponderada", 0)))
-
-contabilizadas = actas_estado.loc[
-    actas_estado["descripcionEstadoActa"].eq("Contabilizada"), "actas"
-].sum()
-total_actas_estado = actas_estado["actas"].sum()
-pct_contabilizadas = (
-    contabilizadas / total_actas_estado * 100 if total_actas_estado else 0
+metric_cols[5].metric(
+    "Actas contabilizadas",
+    fmt_int(contabilizadas),
+    fmt_pct(pct_contabilizadas),
+    delta_color="off",
 )
-st.metric("Actas contabilizadas", f"{fmt_int(contabilizadas)} ({fmt_pct(pct_contabilizadas)})")
 
 if source_name == "MapReduce AWS":
     st.caption(
