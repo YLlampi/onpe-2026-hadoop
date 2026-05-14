@@ -30,6 +30,7 @@ Procesar actas electorales de `idEleccion=10` con Hadoop y MapReduce en AWS para
 ├── data/               # Documentacion de datos de entrada
 ├── mapreduce/          # Mappers y reducer usados en Amazon EMR
 ├── scripts/            # Scripts de conversion, preparacion y metricas
+├── steps/              # Steps usados en Amazon EMR
 ├── .gitignore
 └── README.md
 ```
@@ -104,6 +105,12 @@ Las salidas validas generadas en S3 fueron:
 - `votos_nacional_contabilizadas_actualizado_v1/`
 - `votos_ubigeo_contabilizadas_actualizado_v1/`
 - `votos_region_contabilizadas_actualizado_v2/`
+
+Los comandos completos de los steps usados en Amazon EMR estan documentados en:
+
+```text
+steps/emr_steps.md
+```
 
 ## Construir datos del dashboard desde MapReduce
 
